@@ -1,0 +1,22 @@
+
+server:
+  port: 8082
+
+spring:
+  application:
+    name: processing-service
+  mongodb:
+    uri: mongodb://localhost:27017/pedidos_db
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: grupo-processamento
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics
